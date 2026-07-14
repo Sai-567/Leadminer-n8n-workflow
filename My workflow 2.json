@@ -1,0 +1,457 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Competition List Builder",
+        "formDescription": "Submit company details",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Company Name"
+            },
+            {
+              "fieldLabel": "Website"
+            },
+            {
+              "fieldLabel": "Industry"
+            },
+            {
+              "fieldLabel": "Country"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "93d4fe76-9f29-46ce-88da-1a8b19489464",
+      "name": "On form submission",
+      "webhookId": "6bde05f7-fca3-4d5a-a9b3-16445bf90681"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1d8a017-e6bd-4dc6-b4e6-54c94782ad10",
+              "name": "run_id",
+              "value": "={{$execution.id}}",
+              "type": "string"
+            },
+            {
+              "id": "055576bc-1fe6-4c48-96ca-2da7613e66b9",
+              "name": "processed_at",
+              "value": "={{$now}}",
+              "type": "string"
+            },
+            {
+              "id": "6bb2a66d-b76c-4c88-91b4-bea61359e81b",
+              "name": "retry_count",
+              "value": "0",
+              "type": "string"
+            },
+            {
+              "id": "cf5bbea0-17ca-4592-81df-bfc62e552a19",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "af422a02-3f6b-47bb-9f5e-810a0ad18e5c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4b5f1c6b-49f2-4d1e-838a-f841be74f0de",
+              "leftValue": "={{$json[\"Company Name\"]}}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "651b2db2-e385-4db4-b931-4c2d3b0e36b4",
+              "leftValue": "={{$json[\"Website\"]}}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "6b644777-d34e-43fe-a1aa-2bcae93baeac",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "aPtP69dxp8jhlvbx",
+          "mode": "list",
+          "cachedResultName": "workflow_logs",
+          "cachedResultUrl": "/projects/CHJhnvoBOfCEWDy5/datatables/aPtP69dxp8jhlvbx"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "run_id": "={{$json.run_id}}",
+            "source_key": "={{$json[\"Website\"]}}",
+            "record_key": "={{$json[\"Company Name\"] + \"-\" + $json[\"Website\"]}}",
+            "status": "Processing",
+            "processed_at": "2026-07-12T00:00:00",
+            "retry_count": "={{$json.retry_count}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "source_key",
+              "displayName": "source_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "record_key",
+              "displayName": "record_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "retry_count",
+              "displayName": "retry_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        -16
+      ],
+      "id": "7ec0a86f-277c-4a49-8588-bb82682077fa",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        912,
+        -16
+      ],
+      "id": "58e7cb98-1074-4b44-a4ba-f681df033eb5",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "https://serpapi.com/search.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1216,
+        128
+      ],
+      "id": "2f4c2f38-88f8-4692-b3d7-7ad108dc850a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1472,
+        128
+      ],
+      "id": "800a0865-8112-402c-a2a6-771c910b5c60",
+      "name": "Wait",
+      "webhookId": "6201bfa0-fb86-4015-81fa-04d0fed7e05d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f336925-6579-4a21-a722-753810ce5981",
+              "name": "search_status",
+              "value": "={{$json.search_metadata.status}}",
+              "type": "string"
+            },
+            {
+              "id": "e7cd601b-1c14-4bdb-935c-f533f348cad2",
+              "name": "search_time",
+              "value": "={{$json.search_metadata.total_time_taken}}",
+              "type": "string"
+            },
+            {
+              "id": "578bd5a1-bef6-476f-aa96-09d3e67b9970",
+              "name": "search_id",
+              "value": "={{$json.search_metadata.id}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": "={{ true }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1696,
+        128
+      ],
+      "id": "bda02c90-9264-4905-a048-c453fc4844e7",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7915c9dd-8c9f-46c8-8985-83057b644166",
+              "leftValue": "={{$json.search_metadata.status}}",
+              "rightValue": "Success",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1904,
+        128
+      ],
+      "id": "41e85d17-a8f6-43d9-ae7d-98faef3b14a1",
+      "name": "If1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "89b5da3b-242d-4a15-aa71-68e3773fecc5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "80d271ce5841226b65974ee140f2fc2d4e1f4f4842ff818331c902efd7d2abdc"
+  },
+  "nodeGroups": [],
+  "id": "fVuN9EASUXNsyeH4",
+  "tags": []
+}
